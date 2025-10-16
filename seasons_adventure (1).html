@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Seasons Adventure — Created by ERYX PEÑA</title>
+  <style>
+    :root{--bg:#f4f7fb;--card:#fff;--accent:#2b7a78;--muted:#6b7280}
+    *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    body{margin:0;background:linear-gradient(180deg,#e6f7ff, #f9f9ff);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .game{width:960px;max-width:100%;background:var(--card);border-radius:14px;box-shadow:0 10px 30px rgba(11,19,40,0.08);overflow:hidden}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #eef2f7}
+    h1{font-size:18px;margin:0;color:#0f172a}
+    .meta{color:var(--muted);font-size:13px}
+    .content{padding:22px}
+    .center{display:flex;flex-direction:column;align-items:center;gap:14px}
+    button{background:var(--accent);color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+    .small{padding:8px 10px;font-size:14px}
+    .progress{height:10px;background:#eef5f4;border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,#5fd3c8,#2b7a78);width:0%}
+    .card{background:#fff;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(11,19,40,0.04);width:100%}
+    .question{font-size:18px;margin:0 0 10px}
+    .choices{display:flex;flex-direction:column;gap:10px}
+    .choice{padding:10px;border-radius:8px;border:1px solid #e6eef0;cursor:pointer}
+    .choice.selected{background:#eefaf8;border-color:#c6ebe6}
+    .choice.correct{background:#e6fffa;border-color:#8fe6d7}
+    .choice.wrong{background:#fff0f0;border-color:#f5c0c0}
+    .footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .corner-credit{position:absolute;right:18px;bottom:14px;color:#6b7280;font-size:12px}
+    input[type=text]{padding:10px;border-radius:8px;border:1px solid #e6eef0;width:100%}
+    .result{padding:12px;border-radius:8px;margin-top:12px}
+    .scoreboard{display:flex;gap:12px;align-items:center}
+  </style>
+</head>
+<body>
+  <div class="game" role="application">
+    <header>
+      <div>
+        <h1>Seasons Adventure — 30 Exercises</h1>
+        <div class="meta">Practice English vocabulary & grammar about the four seasons</div>
+      </div>
+      <div class="scoreboard">
+        <div class="meta">Question <strong id="qIndex">0</strong>/30</div>
+        <div class="meta">Score: <strong id="score">0</strong></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="center">
+        <div class="card" id="startCard">
+          <h2 style="margin-top:0">Welcome!</h2>
+          <p>Play a 30-exercise game about the seasons. Each question will test vocabulary, grammar, or knowledge about weather, activities and months. Click Start when you're ready.</p>
+          <button id="startBtn" class="small">Start Game</button>
+        </div>
+
+        <div class="card" id="questionCard" style="display:none">
+          <div class="progress"><i id="progFill"></i></div>
+          <h3 class="question" id="prompt">Question text</h3>
+          <div id="interactionArea"></div>
+          <div class="footer">
+            <button id="prevBtn" class="small" style="background:#9ca3af">Prev</button>
+            <button id="nextBtn" class="small">Next</button>
+            <button id="checkBtn" class="small">Check Answer</button>
+          </div>
+          <div id="feedback" style="margin-top:10px"></div>
+        </div>
+
+        <div class="card" id="endCard" style="display:none">
+          <h2>Well done!</h2>
+          <p>Your final score: <strong id="finalScore">0</strong>/30</p>
+          <p id="finalMessage"></p>
+          <button id="restartBtn" class="small">Play Again</button>
+        </div>
+      </div>
+    </main>
+
+    <div class="corner-credit">Created by ERYX PEÑA</div>
+  </div>
+
+  <script>
+    const exercises = [
+      {type:'mcq', prompt:'Which season is typically the hottest?', options:['Winter','Spring','Summer','Autumn'], answer:2},
+      {type:'tf', prompt:'Leaves usually fall in autumn.', answer:true}
+    ];
+  </script>
+</body>
+</html>
